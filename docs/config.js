@@ -4,7 +4,7 @@ window.MICHITOS = {
   /* VIDEO: pega aquí el enlace de YouTube, entre las comillas.
      Sirven youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… y youtube.com/embed/…
      Vacío = se muestra la foto de los tres. */
-  youtubeUrl: "",
+  youtubeUrl: "https://www.youtube.com/shorts/j5LBZWnd6MQ",
 
   /* CONTACTO */
   whatsapp: {

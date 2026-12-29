@@ -336,7 +336,7 @@
       var marco = crear("iframe", {
         src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&hl=es",
         title: "Video de " + lista(todos),
-        allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+        allow: "autoplay; encrypted-media; picture-in-picture",
         allowfullscreen: "",
         referrerpolicy: "strict-origin-when-cross-origin"
       });
