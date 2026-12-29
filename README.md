@@ -30,6 +30,7 @@ Todo está en `docs/config.js`:
 | Edad, salud, alimentación | `datos`. Lo vacío no se muestra. |
 | Requisitos | `requisitos: ["…", "…"]`. Vacío no se muestra. |
 | WhatsApp y prefijo | `whatsapp` |
+| Instagram | `instagram`: solo el usuario. Vacío no se muestra. |
 | Lugar | `ubicacion` |
 | Textos y mensajes | `textos` y `mensajes` |
 | Fotos | `fotos` de cada gatito. Para sumar una, cópiala en `docs/assets/fotos/` y añade `{ archivo: "nueva.jpg", ancho: 1200, alto: 1600, alt: "Qué se ve" }`. |
