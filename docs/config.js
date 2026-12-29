@@ -109,6 +109,7 @@ window.MICHITOS = {
     grupoTitulo: "También puedes adoptarnos juntos",
     grupoTexto: "Dormimos la siesta así, los tres en el mismo cojín. Si en tu casa hay sitio para más de uno, cuéntanos.",
     grupoBoton: "Preguntar por más de uno",
+    videoPortada: "Ver el video",
     videoBoton: "Ver a los tres en 37 segundos",
 
     pasosTitulo: "¿Cómo adoptar?",
