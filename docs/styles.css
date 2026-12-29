@@ -554,6 +554,7 @@ section > * { position: relative; z-index: 2; }
   margin: 0 auto;
   padding: 20px var(--margen);
 }
+.pie__enlaces { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .pie a { font-weight: 700; }
 
 /* ---------- Visor de fotos ---------- */

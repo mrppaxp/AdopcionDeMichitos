@@ -81,6 +81,14 @@
   $$("[data-lugar]").forEach(function (el) { el.textContent = C.ubicacion.lugar; });
   $$("[data-telefono]").forEach(function (el) { el.textContent = "WhatsApp " + telefono; });
   $$("[data-wa=general]").forEach(function (el) { el.href = enlaceWhatsApp(completar(C.mensajes.general)); });
+  $$("[data-instagram]").forEach(function (el) {
+    var usuario = String(C.instagram || "").trim().replace(/^@/, "");
+    var valido = /^[\w.]{1,30}$/.test(usuario);
+    el.parentNode.hidden = !valido;
+    if (!valido) return;
+    el.href = "https://www.instagram.com/" + usuario + "/";
+    el.textContent = "Instagram @" + usuario;
+  });
   if (C.ubicacion.detalle) {
     var lugar = $("[data-detalle-lugar]");
     lugar.textContent = C.ubicacion.detalle;

@@ -11,6 +11,7 @@ window.MICHITOS = {
     prefijo: "51",            // Perú
     numero: "912 218 540"
   },
+  instagram: "catmimateo",    // solo el usuario; vacío no se muestra
 
   /* UBICACIÓN: «detalle» es opcional; vacío no se muestra. */
   ubicacion: {
