@@ -317,14 +317,17 @@
   }
 
   (function () {
-    var id = idYoutube(C.youtubeUrl);
+    var id = idYoutube(C.youtubeUrl), portada = $("[data-ver-video]");
+    portada.hidden = !id;
     if (!id) return;
     var medio = $("[data-medio]"), foto = $("img", medio);
     foto.sizes = "360px";
     var boton = crear("button", { type: "button", "class": "boton video__ver" });
     boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
     boton.appendChild(crear("span", { texto: C.textos.videoBoton }));
-    var caja = crear("div", { "class": "video" }, [foto, crear("div", { "class": "video__panel" }, [boton])]);
+    var icono = crear("span", { "class": "video__icono", "aria-hidden": "true" });
+    icono.innerHTML = boton.firstChild.outerHTML;
+    var caja = crear("div", { "class": "video" }, [foto, icono, crear("div", { "class": "video__panel" }, [boton])]);
     var enlace = crear("a", {
       "class": "enlace", href: "https://www.youtube.com/watch?v=" + id, target: "_blank", rel: "noopener", texto: "Abrir en YouTube"
     });
@@ -332,7 +335,8 @@
     medio.appendChild(caja);
     medio.appendChild(enlace);
     medio.classList.add("juntos__medio--video");
-    boton.addEventListener("click", function () {
+    function reproducir() {
+      if ($("iframe", caja)) return;
       var marco = crear("iframe", {
         src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&hl=es",
         title: "Video de " + lista(todos),
@@ -342,7 +346,14 @@
       });
       caja.textContent = "";
       caja.appendChild(marco);
-      marco.focus();
+      marco.focus({ preventScroll: true });
+    }
+    boton.addEventListener("click", reproducir);
+    portada.addEventListener("click", function (e) {
+      e.preventDefault();
+      reproducir();
+      var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      caja.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" });
     });
   })();
 
